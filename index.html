@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BondStats Global Shock Atlas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+
+--bg:#07111d;
+--card:#101d2c;
+--line:#24384d;
+
+--gold:#ffd700;
+--green:#5fd887;
+--blue:#4ea8ff;
+--red:#ff5d5d;
+
+--text:white;
+--muted:#b7c4d2;
+
+}
+
+body{
+
+font-family:Arial,sans-serif;
+background:linear-gradient(#081321,#07111d);
+color:white;
+
+}
+
+.container{
+
+width:min(1400px,92%);
+margin:auto;
+
+}
+
+.hero{
+
+padding:90px 0 70px;
+
+}
+
+.small{
+
+font-size:13px;
+letter-spacing:3px;
+color:var(--gold);
+margin-bottom:20px;
+
+}
+
+h1{
+
+font-size:clamp(60px,8vw,100px);
+
+line-height:.9;
+
+margin-bottom:35px;
+
+}
+
+.hero p{
+
+font-size:23px;
+line-height:1.8;
+color:var(--muted);
+max-width:950px;
+
+}
+
+.card{
+
+margin-top:70px;
+
+background:var(--card);
+
+border:1px solid var(--line);
+
+border-radius:30px;
+
+padding:40px;
+
+}
+
+.card h2{
+
+font-size:42px;
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+line-height:1.8;
+
+color:var(--muted);
+
+margin-bottom:30px;
+
+}
+
+.selector{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:18px;
+
+}
+
+.shockBtn{
+
+padding:20px;
+
+background:#0b1724;
+
+border:1px solid var(--line);
+
+border-radius:22px;
+
+color:white;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.shockBtn:hover{
+
+border-color:var(--gold);
+
+transform:translateY(-3px);
+
+}
+
+@media(max-width:900px){
+
+h1{
+
+font-size:65px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="hero">
+
+<div class="small">
+
+BONDSTATS GLOBAL SHOCK ATLAS
+
+</div>
+
+<h1>
+
+Explore<br>
+Global<br>
+Spillovers.
+
+</h1>
+
+<p>
+
+Visualize how shocks propagate across inflation, bonds, banks, currencies, trade and growth.
+
+<br><br>
+
+Not prediction.
+
+Understanding transmission.
+
+</p>
+
+</section>
+
+
+
+<section class="card">
+
+<h2>
+
+Shock Library
+
+</h2>
+
+<p>
+
+Select a shock and explore its transmission channels and spillover effects.
+
+</p>
+
+<div class="selector">
+
+<button class="shockBtn" onclick="loadShock('oil')">
+
+Oil Shock
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('tariff')">
+
+Tariff Shock
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('banking')">
+
+Banking Crisis
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('currency')">
+
+Currency Crisis
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('china')">
+
+China Slowdown
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('war')">
+
+Geopolitical Event
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('debt')">
+
+Debt Crisis
+
+</button>
+
+<button class="shockBtn" onclick="loadShock('supply')">
+
+Supply Chain Shock
+
+</button>
+
+</div>
+
+</section>
+<section class="card">
+
+<h2>
+Regional Impact Matrix
+</h2>
+
+<p>
+The matrix shows how selected shocks may affect key regions through inflation, currency, trade, banking and growth channels.
+</p>
+
+<div class="matrix">
+
+<div class="region">
+
+<h3>
+United States
+</h3>
+
+<div class="impact">
+<span>Inflation</span>
+<strong id="usInflation">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Bonds</span>
+<strong id="usBonds">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Banks</span>
+<strong id="usBanks">Low</strong>
+</div>
+
+<div class="impact">
+<span>Growth</span>
+<strong id="usGrowth">Moderate</strong>
+</div>
+
+</div>
+
+
+
+<div class="region">
+
+<h3>
+Euro Area
+</h3>
+
+<div class="impact">
+<span>Inflation</span>
+<strong id="euInflation">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Bonds</span>
+<strong id="euBonds">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Currency</span>
+<strong id="euCurrency">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Growth</span>
+<strong id="euGrowth">Moderate</strong>
+</div>
+
+</div>
+
+
+
+<div class="region">
+
+<h3>
+China
+</h3>
+
+<div class="impact">
+<span>Growth</span>
+<strong id="cnGrowth">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Trade</span>
+<strong id="cnTrade">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Currency</span>
+<strong id="cnCurrency">Low</strong>
+</div>
+
+<div class="impact">
+<span>Commodities</span>
+<strong id="cnCommodities">Moderate</strong>
+</div>
+
+</div>
+
+
+
+<div class="region">
+
+<h3>
+Japan
+</h3>
+
+<div class="impact">
+<span>Currency</span>
+<strong id="jpCurrency">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Bonds</span>
+<strong id="jpBonds">Low</strong>
+</div>
+
+<div class="impact">
+<span>Inflation</span>
+<strong id="jpInflation">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Growth</span>
+<strong id="jpGrowth">Low</strong>
+</div>
+
+</div>
+
+
+
+<div class="region">
+
+<h3>
+Emerging Markets
+</h3>
+
+<div class="impact">
+<span>FX Stress</span>
+<strong id="emFx">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Debt</span>
+<strong id="emDebt">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Capital Flows</span>
+<strong id="emFlows">Moderate</strong>
+</div>
+
+<div class="impact">
+<span>Growth</span>
+<strong id="emGrowth">Moderate</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="card">
+
+<h2>
+Spillover Channels
+</h2>
+
+<p>
+Each global shock travels through different channels. The purpose is to visualize transmission, not to forecast precise outcomes.
+</p>
+
+<div class="channels">
+
+<div class="channel" id="channelInflation">
+Inflation
+</div>
+
+<div class="channel" id="channelRates">
+Rates
+</div>
+
+<div class="channel" id="channelBonds">
+Bonds
+</div>
+
+<div class="channel" id="channelBanks">
+Banks
+</div>
+
+<div class="channel" id="channelCredit">
+Credit
+</div>
+
+<div class="channel" id="channelCurrency">
+Currency
+</div>
+
+<div class="channel" id="channelTrade">
+Trade
+</div>
+
+<div class="channel" id="channelGrowth">
+Growth
+</div>
+
+</div>
+
+</section>
+
+
+
+<style>
+
+.matrix{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:22px;
+}
+
+.region{
+background:#0b1724;
+border:1px solid var(--line);
+border-radius:25px;
+padding:25px;
+}
+
+.region h3{
+font-size:26px;
+margin-bottom:20px;
+}
+
+.impact{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 0;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.impact:last-child{
+border-bottom:none;
+}
+
+.impact span{
+color:var(--muted);
+}
+
+.impact strong{
+color:var(--gold);
+}
+
+.impact strong.low{
+color:var(--green);
+}
+
+.impact strong.moderate{
+color:var(--gold);
+}
+
+.impact strong.high{
+color:var(--red);
+}
+
+.channels{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:18px;
+}
+
+.channel{
+padding:22px;
+text-align:center;
+background:#0b1724;
+border:1px solid var(--line);
+border-radius:22px;
+font-weight:800;
+transition:.25s;
+}
+
+.channel.active{
+border-color:var(--gold);
+box-shadow:0 0 25px rgba(255,215,0,.22);
+transform:translateY(-3px);
+}
+
+.channel.high{
+border-color:var(--red);
+box-shadow:0 0 25px rgba(255,93,93,.25);
+}
+
+</style>
+<section class="card">
+
+<h2>
+Transmission Map
+</h2>
+
+<p>
+
+Visualize how shocks propagate through interconnected systems.
+
+</p>
+
+<div class="network">
+
+<div class="node" id="nodeShock">
+Shock
+</div>
+
+<div class="arrow">
+→
+</div>
+
+<div class="node" id="nodeInflation">
+Inflation
+</div>
+
+<div class="arrow">
+→
+</div>
+
+<div class="node" id="nodeRates">
+Rates
+</div>
+
+<div class="arrow">
+→
+</div>
+
+<div class="node" id="nodeBonds">
+Bonds
+</div>
+
+<div class="arrow">
+→
+</div>
+
+<div class="node" id="nodeBanks">
+Banks
+</div>
+
+<div class="arrow">
+→
+</div>
+
+<div class="node" id="nodeGrowth">
+Growth
+</div>
+
+</div>
+
+<div id="insightBox">
+
+Select a shock to explore spillovers and transmission channels.
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<h1>
+
+BondStats Global Shock Atlas
+
+</h1>
+
+<p>
+
+An interactive framework for exploring global transmission and spillover effects.
+
+<br><br>
+
+Not prediction.
+
+Understanding.
+
+</p>
+
+</footer>
+
+</div>
+
+
+
+<style>
+
+.network{
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:18px;
+
+padding:50px 0;
+
+}
+
+.node{
+
+padding:20px 26px;
+
+background:#0b1724;
+
+border:1px solid var(--line);
+
+border-radius:20px;
+
+font-weight:700;
+
+transition:.3s;
+
+}
+
+.node.active{
+
+border-color:var(--gold);
+
+box-shadow:0 0 25px rgba(255,215,0,.3);
+
+}
+
+.arrow{
+
+font-size:34px;
+
+color:var(--gold);
+
+}
+
+#insightBox{
+
+margin-top:30px;
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(255,215,0,.08);
+
+border:1px solid rgba(255,215,0,.18);
+
+line-height:1.8;
+
+color:var(--muted);
+
+}
+
+footer{
+
+padding:120px 0 50px;
+
+text-align:center;
+
+}
+
+footer h1{
+
+font-size:clamp(50px,7vw,90px);
+
+margin-bottom:25px;
+
+}
+
+footer p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:var(--muted);
+
+}
+
+.channel.active{
+
+border-color:var(--gold);
+
+box-shadow:0 0 20px rgba(255,215,0,.25);
+
+}
+
+.channel.high{
+
+border-color:#ff5d5d;
+
+box-shadow:0 0 20px rgba(255,93,93,.3);
+
+}
+
+@media(max-width:900px){
+
+.network{
+
+flex-direction:column;
+
+}
+
+.arrow{
+
+transform:rotate(90deg);
+
+}
+
+}
+
+</style>
+
+
+
+<script>
+
+function resetChannels(){
+
+document.querySelectorAll(".channel")
+.forEach(x=>{
+
+x.classList.remove("active");
+x.classList.remove("high");
+
+});
+
+document.querySelectorAll(".node")
+.forEach(x=>{
+
+x.classList.remove("active");
+
+});
+
+}
+
+
+
+function loadShock(type){
+
+resetChannels();
+
+nodeShock.classList.add("active");
+
+nodeInflation.classList.add("active");
+
+nodeRates.classList.add("active");
+
+nodeBonds.classList.add("active");
+
+nodeBanks.classList.add("active");
+
+nodeGrowth.classList.add("active");
+
+
+
+if(type==="oil"){
+
+channelInflation.classList.add("high");
+channelRates.classList.add("active");
+channelBonds.classList.add("active");
+channelGrowth.classList.add("active");
+
+insightBox.innerHTML=
+
+"Oil shocks tend to raise inflation pressures, tighten financial conditions and weigh on growth through higher energy costs and bond market repricing.";
+
+}
+
+
+
+if(type==="tariff"){
+
+channelTrade.classList.add("high");
+channelInflation.classList.add("active");
+channelGrowth.classList.add("active");
+
+insightBox.innerHTML=
+
+"Tariff shocks primarily propagate through trade channels, prices and growth.";
+
+}
+
+
+
+if(type==="banking"){
+
+channelBanks.classList.add("high");
+channelCredit.classList.add("high");
+channelGrowth.classList.add("active");
+
+insightBox.innerHTML=
+
+"Banking crises tighten credit conditions and create significant downside risks for growth.";
+
+}
+
+
+
+if(type==="currency"){
+
+channelCurrency.classList.add("high");
+channelInflation.classList.add("active");
+
+insightBox.innerHTML=
+
+"Currency crises affect inflation, capital flows and financial stability.";
+
+}
+
+
+
+if(type==="china"){
+
+channelTrade.classList.add("high");
+channelGrowth.classList.add("active");
+
+insightBox.innerHTML=
+
+"A slowdown in China primarily propagates through trade and commodity channels.";
+
+}
+
+
+
+if(type==="war"){
+
+channelInflation.classList.add("high");
+channelTrade.classList.add("high");
+channelGrowth.classList.add("active");
+
+insightBox.innerHTML=
+
+"Geopolitical events can simultaneously affect inflation, trade and growth.";
+
+}
+
+
+
+if(type==="debt"){
+
+channelBonds.classList.add("high");
+channelBanks.classList.add("active");
+channelCredit.classList.add("active");
+
+insightBox.innerHTML=
+
+"Sovereign debt crises can spread through bond markets, banks and credit channels.";
+
+}
+
+
+
+if(type==="supply"){
+
+channelTrade.classList.add("high");
+channelInflation.classList.add("active");
+
+insightBox.innerHTML=
+
+"Supply chain disruptions propagate through prices, trade and growth.";
+
+}
+
+}
+
+
+
+loadShock("oil");
+
+</script>
+
+</body>
+</html>
